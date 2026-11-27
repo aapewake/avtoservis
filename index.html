@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="format-detection" content="telephone=no">
+  <title>АвтоМастер — честный автосервис в Казани для ВАЗ и иномарок</title>
+  <meta name="description" content="Ремонт и ТО автомобилей в Казани в день обращения. Честная диагностика, понятная смета и гарантия 1 год на работы и запчасти. ВАЗ и иномарки.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="АвтоМастер — ремонт авто в Казани с гарантией 1 год">
+  <meta property="og:description" content="Честный ремонт и ТО ВАЗ и иномарок в день обращения. Диагностика за 30 минут, согласованная смета и гарантия 1 год.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:locale" content="ru_RU">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23F97316'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#111827',
+            ember: '#F97316',
+            'ember-dark': '#C2410C',
+            mist: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 24px 60px -28px rgba(17, 24, 39, 0.22)',
+            glow: '0 18px 40px -18px rgba(249, 115, 22, 0.58)'
+          }
+        }
+      }
+    };
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    :root {
+      --ink: #111827;
+      --ember: #F97316;
+      --ember-dark: #C2410C;
+      --header-height: 80px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+      background: #ffffff;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: var(--ember);
+      color: #ffffff;
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--header-height) + 20px);
+    }
+
+    @media (max-width: 1023px) {
+      body {
+        padding-bottom: calc(72px + env(safe-area-inset-bottom));
+      }
+    }
+
+    .site-container {
+      width: 100%;
+      max-width: 80rem;
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .site-container {
+        padding-inline: 1.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .site-container {
+        padding-inline: 2rem;
+      }
+    }
+
+    .dot-grid {
+      background-image: radial-gradient(rgba(17, 24, 39, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .dot-grid-light {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .hero-glow {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(249, 115, 22, 0.14), transparent 32rem),
+        radial-gradient(circle at 8% 55%, rgba(249, 115, 22, 0.07), transparent 26rem);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      border-radius: 1rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(249, 115, 22, 0.36);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      padding: 1rem 1.4rem;
+      color: #ffffff;
+      background: var(--ember);
+      box-shadow: 0 18px 40px -18px rgba(249, 115, 22, 0.58);
+    }
+
+    .btn-primary:hover {
+      background: #EA580C;
+      transform: translateY(-1px);
+      box-shadow: 0 22px 44px -18px rgba(249, 115, 22, 0.7);
+    }
+
+    .btn-dark {
+      padding: 1rem 1.4rem;
+      color: #ffffff;
+      background: var(--ink);
+    }
+
+    .btn-dark:hover {
+      background: #1F2937;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      padding: 1rem 1.4rem;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid #CBD5E1;
+    }
+
+    .btn-outline:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .btn-outline-light {
+      padding: 1rem 1.4rem;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-sm {
+      padding: 0.78rem 1rem;
+      border-radius: 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    .btn.is-loading {
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .loading-spinner {
+      width: 1rem;
+      height: 1rem;
+      flex: none;
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      border-top-color: #ffffff;
+      border-radius: 999px;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ember-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: '';
+      width: 1.5rem;
+      height: 2px;
+      flex: none;
+      background: var(--ember);
+      border-radius: 999px;
+    }
+
+    .kicker-light {
+      color: #FDBA74;
+    }
+
+    .kicker-light::before {
+      background: var(--ember);
+    }
+
+    .icon-box {
+      display: inline-flex;
+      width: 3rem;
+      height: 3rem;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1rem;
+      color: #EA580C;
+      background: #FFF7ED;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding-block: 0.55rem;
+      color: #475569;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--ember);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--ink);
+    }
+
+    .nav-link.is-active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    #site-header.is-scrolled {
+      box-shadow: 0 16px 38px -28px rgba(17, 24, 39, 0.35);
+    }
+
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s ease, opacity 0.25s ease;
+    }
+
+    .mobile-menu.is-open {
+      max-height: 40rem;
+      opacity: 1;
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.9rem;
+      background: #F8FAFC;
+      padding: 0.9rem 1rem;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field::placeholder {
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    .field:hover {
+      border-color: #CBD5E1;
+    }
+
+    .field:focus {
+      border-color: var(--ember);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+    }
+
+    .field.is-invalid {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+    }
+
+    textarea.field {
+      min-height: 7rem;
+      resize: vertical;
+    }
+
+    select.field {
+      cursor: pointer;
+    }
+
+    .field-error {
+      margin-top: 0.4rem;
+      color: #DC2626;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .checkbox {
+      position: relative;
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: none;
+      cursor: pointer;
+      appearance: none;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 0.35rem;
+      background: #ffffff;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .checkbox:checked {
+      border-color: var(--ember);
+      background: var(--ember);
+    }
+
+    .checkbox:checked::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 4px;
+      height: 8px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .checkbox:focus-visible {
+      outline: 3px solid rgba(249, 115, 22, 0.3);
+      outline-offset: 2px;
+    }
+
+    .checkbox.is-invalid {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+    }
+
+    .faq-item {
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .faq-item.is-open {
+      border-color: rgba(249, 115, 22, 0.35);
+      background: #FFFAF5;
+      box-shadow: 0 18px 40px -30px rgba(17, 24, 39, 0.28);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s ease;
+    }
+
+    .faq-panel > div {
+      overflow: hidden;
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-icon {
+      display: inline-flex;
+      width: 2rem;
+      height: 2rem;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #64748B;
+      transition: transform 0.3s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--ember);
+      color: #ffffff;
+    }
+
+    .modal-card {
+      animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .toast {
+      opacity: 0;
+      transform: translateY(1rem);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-icon {
+      background: #ECFDF5;
+      color: #059669;
+    }
+
+    .toast[data-type="error"] .toast-icon {
+      background: #FEF2F2;
+      color: #DC2626;
+    }
+
+    .toast[data-type="error"] .toast-accent {
+      background: #EF4444;
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--delay, 0s);
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.75rem;
+      left: 1rem;
+      z-index: 200;
+      transform: translateY(-200%);
+      border-radius: 0.75rem;
+      background: #ffffff;
+      padding: 0.75rem 1rem;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .case-visual {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(249, 115, 22, 0.22), transparent 11rem),
+        linear-gradient(135deg, #182235 0%, #111827 58%, #0B1220 100%);
+    }
+
+    .map-lines {
+      background-image:
+        linear-gradient(34deg, transparent 0 42%, rgba(255, 255, 255, 0.1) 42.5% 43.2%, transparent 43.7% 100%),
+        linear-gradient(118deg, transparent 0 58%, rgba(255, 255, 255, 0.08) 58.5% 59.3%, transparent 59.8% 100%),
+        linear-gradient(0deg, transparent 0 49%, rgba(255, 255, 255, 0.05) 49.5% 50.2%, transparent 50.7% 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%;
+    }
+
+    #scroll-progress {
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoRepair",
+      "name": "АвтоМастер",
+      "description": "Честный ремонт и ТО автомобилей ВАЗ и иномарок в Казани с гарантией 1 год.",
+      "telephone": "+7 (900) 000-00-00",
+      "priceRange": "₽₽",
+      "image": "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1200&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Адоратского, 42, корп. 2",
+        "addressLocality": "Казань",
+        "addressCountry": "RU"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "127"
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-white text-ink antialiased">
+  <a href="#main" class="skip-link">Перейти к содержанию</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M7 7h10v10"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m20 6-11 11-5-5"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </symbol>
+    <symbol id="icon-wrench" viewBox="0 0 24 24">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </symbol>
+    <symbol id="icon-gauge" viewBox="0 0 24 24">
+      <path d="m12 14 4-4"/>
+      <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+    </symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24">
+      <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+      <path d="M7 12h10"/>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82c.17.57.63 1 1.22 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </symbol>
+    <symbol id="icon-disc" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="icon-car" viewBox="0 0 24 24">
+      <path d="M5 17h14M6 17l1.5-6.5A2 2 0 0 1 9.44 9h5.12a2 2 0 0 1 1.94 1.5L18 17"/>
+      <path d="M4 17v2a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h10v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-2"/>
+      <path d="M7 14.5h.01M17 14.5h.01"/>
+    </symbol>
+    <symbol id="icon-tire" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.64 5.64l2.12 2.12M16.24 16.24l2.12 2.12M18.36 5.64l-2.12 2.12M7.76 16.24l-2.12 2.12"/>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="18" rx="2"/>
+      <path d="M16 2v4M8 2v4M3 10h18"/>
+    </symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <path d="m22 2-7 20-4-9-9-4Z"/>
+      <path d="M22 2 11 13"/>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-banknote" viewBox="0 0 24 24">
+      <rect x="2" y="6" width="20" height="12" rx="2"/>
+      <circle cx="12" cy="12" r="2"/>
+      <path d="M6 12h.01M18 12h.01"/>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24">
+      <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 8v4M12 16h.01"/>
+    </symbol>
+    <symbol id="icon-telegram" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M21.94 4.3a1.3 1.3 0 0 0-1.36-.18L3.3 11.2c-1 .4-.98 1.8.02 2.18l4.45 1.7 1.7 5.42c.27.86 1.35 1.08 1.94.4l2.42-2.8 4.65 3.42c.7.51 1.7.12 1.88-.73l2.98-14.1a1.3 1.3 0 0 0-.4-1.39ZM9.1 14.1l7.06-6.22c.25-.22-.06-.5-.35-.32l-8.62 5.25-2.6-.99 15.37-6.24-2.63 12.42-4.34-3.2c-.38-.28-.9-.25-1.25.07l-1.72 1.59-.92-2.36Z"/>
+    </symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.78-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.9-11.9a11.82 11.82 0 0 0-3.49-8.4Z"/>
+    </symbol>
+  </svg>
+
+  <div id="scroll-progress" class="fixed inset-x-0 top-0 z-[60] h-0.5 bg-ember" aria-hidden="true"></div>
+
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl transition-shadow duration-300">
+    <div class="site-container flex h-20 items-center justify-between gap-4">
+      <a href="#home" class="flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 sm:gap-3" aria-label="АвтоМастер — на главную">
+        <span class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-ember shadow-lg shadow-slate-900/10 sm:h-11 sm:w-11">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-wrench"></use></svg>
+          <span class="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-ember"></span>
+        </span>
+        <span class="leading-none">
+          <span class="block text-[17px] font-extrabold tracking-[-0.03em] text-ink sm:text-lg">АвтоМастер</span>
+          <span class="mt-1 block text-[9px] font-bold uppercase tracking-[0.19em] text-slate-500 sm:text-[10px]">автосервис · Казань</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-4 xl:flex" aria-label="Основная навигация">
+        <a href="#advantages" class="nav-link js-nav-link">Почему мы</a>
+        <a href="#services" class="nav-link js-nav-link">Услуги и цены</a>
+        <a href="#process" class="nav-link js-nav-link">Как работаем</a>
+        <a href="#cases" class="nav-link js-nav-link">Работы</a>
+        <a href="#reviews" class="nav-link js-nav-link">Отзывы</a>
+        <a href="#faq" class="nav-link js-nav-link">Вопросы</a>
+        <a href="#contacts" class="nav-link js-nav-link">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a href="tel:+79000000000" class="hidden items-center gap-2 rounded-lg text-sm font-extrabold text-ink transition-colors hover:text-ember-dark focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 md:flex">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-orange-50 text-ember-dark">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-phone"></use></svg>
+          </span>
+          <span class="whitespace-nowrap">+7 (900) 000-00-00</span>
+        </a>
+        <button type="button" class="btn btn-primary btn-sm hidden xl:inline-flex" data-open-callback>
+          Заказать звонок
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </button>
+        <button id="burger" type="button" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-ink transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 xl:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+          <svg data-menu-open-icon class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-menu"></use></svg>
+          <svg data-menu-close-icon class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu border-t border-slate-100 bg-white xl:hidden" aria-hidden="true" inert>
+      <div class="site-container pb-6 pt-4">
+        <nav class="grid gap-1" aria-label="Мобильная навигация">
+          <a href="#advantages" class="js-mobile-link rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-orange-50 hover:text-ink">Почему выбирают нас</a>
+          <a href="#services" class="js-mobile-link rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-orange-50 hover:text-ink">Услуги и цены</a>
+          <a href="#process" class="js-mobile-link rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-orange-50 hover:text-ink">Как мы работаем</a>
+          <a href="#cases" class="js-mobile-link rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-orange-50 hover:text-ink">Примеры работ</a>
+          <a href="#reviews" class="js-mobile-link rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-orange-50 hover:text-ink">Отзывы клиентов</a>
+          <a href="#faq" class="js-mobile-link rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-orange-50 hover:text-ink">Частые вопросы</a>
+          <a href="#contacts" class="js-mobile-link rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-orange-50 hover:text-ink">Контакты</a>
+        </nav>
+        <div class="mt-4 grid gap-2 border-t border-slate-100 pt-4 sm:grid-cols-2">
+          <a href="tel:+79000000000" class="btn btn-dark w-full">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-phone"></use></svg>
+            +7 (900) 000-00-00
+          </a>
+          <button type="button" class="btn btn-primary w-full" data-open-callback>
+            Заказать звонок
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+          </button>
+        </div>
+        <p class="mt-4 text-center text-xs font-semibold text-slate-500">Пн–Сб 08:00–20:00 · Вс 09:00–18:00</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero-glow relative overflow-hidden bg-mist pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
+      <div class="dot-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden="true"></div>
+      <div class="site-container relative">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.03fr_0.97fr] lg:gap-14 xl:gap-20">
+          <div class="reveal">
+            <div class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50/90 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.11em] text-orange-800 sm:text-xs">
+              <span class="relative flex h-2 w-2" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember opacity-60"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-ember"></span>
+              </span>
+              Автосервис в Казани · ВАЗ и иномарки
+            </div>
+
+            <h1 class="mt-5 max-w-[15ch] text-[2.45rem] font-extrabold leading-[1.04] tracking-[-0.045em] text-ink sm:max-w-[17ch] sm:text-[3.5rem] lg:max-w-none lg:text-[3.45rem] xl:text-[4.1rem] 2xl:text-[4.5rem]">
+              Честный ремонт. Гарантия 1 год. <span class="text-ember">Машина — уже сегодня.</span>
+            </h1>
+
+            <p class="mt-6 max-w-xl text-[15px] font-medium leading-7 text-slate-600 sm:text-base sm:leading-7">
+              Без «оставьте на два дня», накруток в смете и сюрпризов при выдаче. Находим причину, а не меняем всё подряд. Ремонтируем ВАЗ и иномарки в Казани и в 9 из 10 случаев отдаём автомобиль в день обращения.
+            </p>
+
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#lead-form" class="btn btn-primary w-full sm:w-auto">
+                Рассчитать стоимость
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </a>
+              <a href="tel:+79000000000" class="btn btn-outline w-full sm:w-auto">
+                <svg class="h-4 w-4 text-ember-dark" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-phone"></use></svg>
+                Позвонить мастеру
+              </a>
+            </div>
+
+            <p class="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-500">
+              <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-check"></use></svg>
+              Перезвоним за 5 минут. Без навязывания и спама.
+            </p>
+
+            <div class="mt-8 grid max-w-lg grid-cols-3 gap-3 border-t border-slate-200 pt-5">
+              <div class="border-r border-slate-200 pr-3">
+                <p class="text-lg font-extrabold tracking-tight text-ink sm:text-xl">30 минут</p>
+                <p class="mt-1 text-[10px] font-semibold leading-4 text-slate-500 sm:text-xs">на диагностику</p>
+              </div>
+              <div class="border-r border-slate-200 px-3">
+                <p class="text-lg font-extrabold tracking-tight text-ink sm:text-xl">1 год</p>
+                <p class="mt-1 text-[10px] font-semibold leading-4 text-slate-500 sm:text-xs">гарантии</p>
+              </div>
+              <div class="pl-3">
+                <p class="text-lg font-extrabold tracking-tight text-ink sm:text-xl">0 ₽</p>
+                <p class="mt-1 text-[10px] font-semibold leading-4 text-slate-500 sm:text-xs">осмотр при ремонте</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal relative mx-auto w-full max-w-[560px] lg:max-w-none" style="--delay: 0.12s">
+            <div class="absolute -inset-5 rounded-[2.8rem] bg-ember/10 blur-2xl" aria-hidden="true"></div>
+            <div class="relative min-h-[470px] overflow-hidden rounded-[1.75rem] bg-ink shadow-2xl shadow-slate-900/25 ring-1 ring-black/5 sm:min-h-[540px] sm:rounded-[2rem] lg:min-h-[585px]">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_28%_18%,#243247,#0B1220_70%)]" aria-hidden="true">
+                <div class="dot-grid-light absolute inset-0 opacity-25"></div>
+                <svg class="absolute inset-0 h-full w-full" viewBox="0 0 600 620" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="hero-fallback-halo" cx="50%" cy="52%" r="50%">
+                      <stop offset="0%" stop-color="#F97316" stop-opacity="0.2"/>
+                      <stop offset="58%" stop-color="#F97316" stop-opacity="0.055"/>
+                      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="hero-fallback-beam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#F97316" stop-opacity="0"/>
+                      <stop offset="48%" stop-color="#F97316" stop-opacity="0.38"/>
+                      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="600" height="620" fill="url(#hero-fallback-halo)"/>
+                  <g stroke="#94A3B8" stroke-opacity="0.12" stroke-width="1">
+                    <path d="M-40 545 300 430 640 545M-40 590 300 475 640 590M65 620 300 430 535 620"/>
+                    <path d="M85 210h18M497 210h18M300 70v18M300 575v18"/>
+                  </g>
+                  <circle cx="300" cy="330" r="208" stroke="#F97316" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="4 12"/>
+                  <circle cx="300" cy="330" r="246" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+                  <path d="M300 108v28M300 524v28M78 330h28M494 330h28" stroke="#F97316" stroke-opacity="0.42" stroke-width="1.2"/>
+                  <g transform="translate(300 330)">
+                    <g transform="translate(-154 -154) scale(12.84)" stroke="#E2E8F0" stroke-opacity="0.29" stroke-width="0.105" stroke-linecap="round" stroke-linejoin="round">
+                      <use href="#icon-car"></use>
+                    </g>
+                    <path d="M-118 30h236" stroke="url(#hero-fallback-beam)" stroke-width="2" opacity="0.8"/>
+                    <path d="M-68 88h136" stroke="#F97316" stroke-opacity="0.22" stroke-width="1"/>
+                    <g font-family="Manrope, Arial, sans-serif">
+                      <text x="-256" y="-142" fill="#94A3B8" fill-opacity="0.42" font-size="9" font-weight="700" letter-spacing="2.5">OBD-II / LIVE</text>
+                      <text x="-256" y="-124" fill="#F97316" fill-opacity="0.62" font-size="11" font-weight="700">Система в норме</text>
+                      <text x="160" y="152" fill="#94A3B8" fill-opacity="0.38" font-size="8" font-weight="700" letter-spacing="2.2">BAY 01</text>
+                      <text x="160" y="168" fill="#E2E8F0" fill-opacity="0.5" font-size="10" font-weight="700">Диагностика</text>
+                    </g>
+                    <g transform="translate(212 -130)" stroke="#F97316" stroke-opacity="0.45" stroke-width="1.2">
+                      <circle r="27"/>
+                      <path d="m-8 0 6 6 11-13" stroke-opacity="0.8" stroke-width="2"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+                alt="Механик автосервиса АвтоМастер проверяет двигатель автомобиля"
+                class="absolute inset-0 h-full w-full object-cover object-center"
+                width="1400"
+                height="1050"
+                fetchpriority="high"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none'"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/5" aria-hidden="true"></div>
+              <div class="absolute inset-0 bg-gradient-to-r from-ink/45 via-transparent to-transparent" aria-hidden="true"></div>
+
+              <div class="absolute left-4 right-4 top-4 flex items-start justify-between gap-2 sm:left-5 sm:right-5 sm:top-5">
+                <div class="inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-[10px] font-extrabold text-ink shadow-lg backdrop-blur sm:text-xs">
+                  <span class="relative flex h-2 w-2" aria-hidden="true">
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                  </span>
+                  Есть окна на сегодня
+                </div>
+                <div class="rounded-2xl bg-white/95 px-3 py-2 shadow-lg backdrop-blur">
+                  <div class="flex items-center gap-0.5 text-ember" aria-hidden="true">
+                    <svg class="h-3 w-3" fill="currentColor" stroke="none"><use href="#icon-star"></use></svg>
+                    <svg class="h-3 w-3" fill="currentColor" stroke="none"><use href="#icon-star"></use></svg>
+                    <svg class="h-3 w-3" fill="currentColor" stroke="none"><use href="#icon-star"></use></svg>
+                    <svg class="h-3 w-3" fill="currentColor" stroke="none"><use href="#icon-star"></use></svg>
+                    <svg class="h-3 w-3" fill="currentColor" stroke="none"><use href="#icon-star"></use></svg>
+                  </div>
+                  <p class="mt-1 whitespace-nowrap text-[9px] font-extrabold text-slate-600 sm:text-[10px]"><span class="text-ink">4,9</span> · 127 отзывов</p>
+                </div>
+              </div>
+
+              <div class="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-white/10 p-4 text-white shadow-2xl backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-5">
+                <div class="flex items-start gap-3">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ember text-white shadow-lg">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-shield"></use></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-extrabold leading-5">Гарантия 1 год на работы и запчасти</p>
+                    <p class="mt-1 text-[11px] font-medium leading-5 text-slate-300 sm:text-xs">Если что-то пойдёт не так — переделаем за наш счёт. Без споров.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute -bottom-5 left-4 hidden items-center gap-2 rounded-xl bg-white px-4 py-3 text-xs font-extrabold text-ink shadow-soft ring-1 ring-slate-200/70 sm:flex">
+              <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-check"></use></svg>
+              Смета до начала работ
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal mt-16 flex flex-col gap-5 border-t border-slate-200 pt-7 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-500 sm:text-[11px]">Работаем с ВАЗ и популярными иномарками</p>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-extrabold tracking-[-0.02em] text-slate-400 sm:text-base">
+            <span class="transition-colors hover:text-slate-600">LADA</span>
+            <span class="transition-colors hover:text-slate-600">KIA</span>
+            <span class="transition-colors hover:text-slate-600">HYUNDAI</span>
+            <span class="transition-colors hover:text-slate-600">TOYOTA</span>
+            <span class="transition-colors hover:text-slate-600">RENAULT</span>
+            <span class="transition-colors hover:text-slate-600">VW</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="advantages" class="relative overflow-hidden bg-white py-20 lg:py-28">
+      <div class="site-container">
+        <div class="reveal max-w-3xl">
+          <span class="kicker">Почему выбирают нас</span>
+          <h2 class="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-ink sm:text-4xl lg:text-[2.85rem]">
+            Не красивые обещания, а <span class="text-ember">цифры и гарантии</span>
+          </h2>
+          <p class="mt-4 max-w-2xl text-[15px] font-medium leading-7 text-slate-600">
+            Мы знаем, как раздражает, когда в сервисе называют одну цену, а на выдаче — другую. Поэтому построили работу так, чтобы вы платили только за то, что действительно нужно вашей машине.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          <article class="reveal group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft">
+            <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-ember transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
+            <div class="flex items-start justify-between">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+              </span>
+              <span class="text-[11px] font-extrabold tracking-wider text-slate-300">01</span>
+            </div>
+            <p class="mt-6 text-4xl font-extrabold leading-none tracking-[-0.05em] text-ink">12 <span class="text-base font-bold tracking-normal text-slate-500">лет</span></p>
+            <h3 class="mt-3 text-base font-extrabold text-ink">На рынке Казани</h3>
+            <p class="mt-2 text-sm font-medium leading-6 text-slate-600">Открылись в 2014-м. Знаем болячки ВАЗ и массовых иномарок — не учимся за ваш счёт.</p>
+          </article>
+
+          <article class="reveal group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft" style="--delay: 0.06s">
+            <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-ember transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
+            <div class="flex items-start justify-between">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-car"></use></svg>
+              </span>
+              <span class="text-[11px] font-extrabold tracking-wider text-slate-300">02</span>
+            </div>
+            <p class="mt-6 text-4xl font-extrabold leading-none tracking-[-0.05em] text-ink">8 400<span class="text-ember">+</span></p>
+            <h3 class="mt-3 text-base font-extrabold text-ink">машин починили</h3>
+            <p class="mt-2 text-sm font-medium leading-6 text-slate-600">В среднем 25 автомобилей в день. Девять из десяти забирают машину в день обращения.</p>
+          </article>
+
+          <article class="reveal group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft" style="--delay: 0.12s">
+            <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-ember transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
+            <div class="flex items-start justify-between">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-shield"></use></svg>
+              </span>
+              <span class="text-[11px] font-extrabold tracking-wider text-slate-300">03</span>
+            </div>
+            <p class="mt-6 text-4xl font-extrabold leading-none tracking-[-0.05em] text-ink">1 <span class="text-base font-bold tracking-normal text-slate-500">год</span></p>
+            <h3 class="mt-3 text-base font-extrabold text-ink">гарантия на всё</h3>
+            <p class="mt-2 text-sm font-medium leading-6 text-slate-600">На работы и установленные запчасти. Появилась связанная неисправность — устраним бесплатно.</p>
+          </article>
+
+          <article class="reveal group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft" style="--delay: 0.18s">
+            <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-ember transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
+            <div class="flex items-start justify-between">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-banknote"></use></svg>
+              </span>
+              <span class="text-[11px] font-extrabold tracking-wider text-slate-300">04</span>
+            </div>
+            <p class="mt-6 text-4xl font-extrabold leading-none tracking-[-0.05em] text-ink">0 ₽</p>
+            <h3 class="mt-3 text-base font-extrabold text-ink">за осмотр при ремонте</h3>
+            <p class="mt-2 text-sm font-medium leading-6 text-slate-600">Не готовы чинить — заплатите только за диагностику и получите понятный план действий.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="relative overflow-hidden bg-mist py-20 lg:py-28">
+      <div class="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-orange-100/60 blur-3xl" aria-hidden="true"></div>
+      <div class="site-container relative">
+        <div class="reveal flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <span class="kicker">Услуги и цены</span>
+            <h2 class="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-ink sm:text-4xl lg:text-[2.85rem]">
+              Считаем честно. <span class="text-ember">Чиним по делу.</span>
+            </h2>
+            <p class="mt-4 text-[15px] font-medium leading-7 text-slate-600">
+              Цены — «от». Финальную стоимость называем после диагностики и согласовываем каждую позицию. Без мелкого шрифта и доплат «на месте».
+            </p>
+          </div>
+          <a href="#lead-form" class="btn btn-dark shrink-0 self-start lg:self-auto">
+            Записаться на диагностику
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <article class="reveal group flex flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft sm:p-6">
+            <div class="flex items-start justify-between gap-3">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-scan"></use></svg>
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-extrabold text-slate-500">30 минут</span>
+            </div>
+            <h3 class="mt-5 text-lg font-extrabold tracking-tight text-ink">Компьютерная диагностика</h3>
+            <p class="mt-2 flex-1 text-sm font-medium leading-6 text-slate-600">Считываем ошибки, проверяем датчики и находим причину, а не следствие. Показываем результаты на экране.</p>
+            <div class="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-5">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Стоимость</span>
+                <p class="mt-1 text-2xl font-extrabold tracking-tight text-ink">от 800 <span class="text-base">₽</span></p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm group-hover:border-ember group-hover:bg-ember group-hover:text-white" data-service="Компьютерная диагностика">
+                Выбрать
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="reveal group flex flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft sm:p-6" style="--delay: 0.05s">
+            <div class="flex items-start justify-between gap-3">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-gauge"></use></svg>
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-extrabold text-slate-500">2–3 часа</span>
+            </div>
+            <h3 class="mt-5 text-lg font-extrabold tracking-tight text-ink">ТО по регламенту</h3>
+            <p class="mt-2 flex-1 text-sm font-medium leading-6 text-slate-600">Масло, фильтры, жидкости и 25 точек проверки. Сохраняем заводскую гарантию и фиксируем всё в чек-листе.</p>
+            <div class="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-5">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Стоимость</span>
+                <p class="mt-1 text-2xl font-extrabold tracking-tight text-ink">от 3 900 <span class="text-base">₽</span></p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm group-hover:border-ember group-hover:bg-ember group-hover:text-white" data-service="ТО по регламенту">
+                Выбрать
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="reveal group flex flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft sm:p-6" style="--delay: 0.1s">
+            <div class="flex items-start justify-between gap-3">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-settings"></use></svg>
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-extrabold text-slate-500">смета до работ</span>
+            </div>
+            <h3 class="mt-5 text-lg font-extrabold tracking-tight text-ink">Ремонт двигателя</h3>
+            <p class="mt-2 flex-1 text-sm font-medium leading-6 text-slate-600">От замены катушки до капитального ремонта. Подробная дефектовка и смета — до того, как возьмём ключи в руки.</p>
+            <div class="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-5">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Стоимость</span>
+                <p class="mt-1 text-2xl font-extrabold tracking-tight text-ink">от 8 500 <span class="text-base">₽</span></p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm group-hover:border-ember group-hover:bg-ember group-hover:text-white" data-service="Ремонт двигателя">
+                Выбрать
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="reveal group flex flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft sm:p-6" style="--delay: 0.15s">
+            <div class="flex items-start justify-between gap-3">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-disc"></use></svg>
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-extrabold text-slate-500">1–2 часа</span>
+            </div>
+            <h3 class="mt-5 text-lg font-extrabold tracking-tight text-ink">Тормозная система</h3>
+            <p class="mt-2 flex-1 text-sm font-medium leading-6 text-slate-600">Колодки, диски, суппорты, тормозная жидкость. Сначала проверяем безопасность, потом предлагаем замену.</p>
+            <div class="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-5">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Стоимость</span>
+                <p class="mt-1 text-2xl font-extrabold tracking-tight text-ink">от 1 500 <span class="text-base">₽</span></p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm group-hover:border-ember group-hover:bg-ember group-hover:text-white" data-service="Тормозная система">
+                Выбрать
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="reveal group flex flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft sm:p-6" style="--delay: 0.2s">
+            <div class="flex items-start justify-between gap-3">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-wrench"></use></svg>
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-extrabold text-slate-500">2–4 часа</span>
+            </div>
+            <h3 class="mt-5 text-lg font-extrabold tracking-tight text-ink">Подвеска и рулевое</h3>
+            <p class="mt-2 flex-1 text-sm font-medium leading-6 text-slate-600">Стук, вибрация, увод в сторону. Диагностика на подъёмнике и ремонт без принципа «меняем всё».</p>
+            <div class="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-5">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Стоимость</span>
+                <p class="mt-1 text-2xl font-extrabold tracking-tight text-ink">от 1 800 <span class="text-base">₽</span></p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm group-hover:border-ember group-hover:bg-ember group-hover:text-white" data-service="Подвеска и рулевое">
+                Выбрать
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="reveal group flex flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft sm:p-6" style="--delay: 0.25s">
+            <div class="flex items-start justify-between gap-3">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-tire"></use></svg>
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-extrabold text-slate-500">40 минут</span>
+            </div>
+            <h3 class="mt-5 text-lg font-extrabold tracking-tight text-ink">Шиномонтаж и хранение</h3>
+            <p class="mt-2 flex-1 text-sm font-medium leading-6 text-slate-600">Сезонная замена колёс, балансировка и ответственное хранение комплекта. Маркируем каждый диск.</p>
+            <div class="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-5">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Стоимость</span>
+                <p class="mt-1 text-2xl font-extrabold tracking-tight text-ink">от 1 200 <span class="text-base">₽</span></p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm group-hover:border-ember group-hover:bg-ember group-hover:text-white" data-service="Шиномонтаж и хранение">
+                Выбрать
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="reveal mt-7 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 sm:flex-row sm:items-center">
+          <p class="text-sm font-semibold leading-6 text-slate-600">Не нашли свою поломку? Опишите симптом — подскажем по телефону, что проверить в первую очередь.</p>
+          <a href="tel:+79000000000" class="inline-flex shrink-0 items-center gap-2 text-sm font-extrabold text-ink transition-colors hover:text-ember-dark">
+            Позвонить мастеру
+            <svg class="h-4 w-4 text-ember" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="relative overflow-hidden bg-ink py-20 text-white lg:py-28">
+      <div class="dot-grid-light pointer-events-none absolute inset-0 opacity-25" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -left-32 top-1/3 h-80 w-80 rounded-full bg-ember/10 blur-3xl" aria-hidden="true"></div>
+      <div class="site-container relative">
+        <div class="reveal grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <div>
+            <span class="kicker kicker-light">Как мы работаем</span>
+            <h2 class="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.04em] sm:text-4xl lg:text-[2.85rem]">
+              От заявки до гарантии — <span class="text-ember">четыре понятных шага</span>
+            </h2>
+          </div>
+          <p class="max-w-xl text-[15px] font-medium leading-7 text-slate-300 lg:justify-self-end">
+            Никакой магии и «перезвоним, когда посмотрим». Вы всегда знаете, что происходит с машиной, сколько это стоит и когда можно забирать.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          <article class="reveal relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.055] p-6 transition duration-300 hover:border-orange-400/40 hover:bg-white/[0.08]">
+            <span class="absolute -right-4 -top-7 text-[6.5rem] font-extrabold leading-none tracking-[-0.08em] text-white/[0.035]" aria-hidden="true">01</span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ember text-sm font-extrabold text-white shadow-glow">01</span>
+            <h3 class="mt-6 text-lg font-extrabold tracking-tight">Заявка и консультация</h3>
+            <p class="mt-2 text-sm font-medium leading-6 text-slate-300">Позвоните или оставьте номер. Зададим пару вопросов и предложим свободное время — обычно на сегодня или завтра.</p>
+            <p class="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold text-orange-300">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-clock"></use></svg>
+             2 минуты
+            </p>
+          </article>
+
+          <article class="reveal relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.055] p-6 transition duration-300 hover:border-orange-400/40 hover:bg-white/[0.08]" style="--delay: 0.06s">
+            <span class="absolute -right-4 -top-7 text-[6.5rem] font-extrabold leading-none tracking-[-0.08em] text-white/[0.035]" aria-hidden="true">02</span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-sm font-extrabold text-white ring-1 ring-white/15">02</span>
+            <h3 class="mt-6 text-lg font-extrabold tracking-tight">Диагностика и смета</h3>
+            <p class="mt-2 text-sm font-medium leading-6 text-slate-300">Мастер проверит машину и покажет, что сломалось. Объясним, что делать обязательно, а что можно отложить.</p>
+            <p class="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold text-orange-300">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-clock"></use></svg>
+             30–40 минут
+            </p>
+          </article>
+
+          <article class="reveal relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.055] p-6 transition duration-300 hover:border-orange-400/40 hover:bg-white/[0.08]" style="--delay: 0.12s">
+            <span class="absolute -right-4 -top-7 text-[6.5rem] font-extrabold leading-none tracking-[-0.08em] text-white/[0.035]" aria-hidden="true">03</span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-sm font-extrabold text-white ring-1 ring-white/15">03</span>
+            <h3 class="mt-6 text-lg font-extrabold tracking-tight">Ремонт по смете</h3>
+            <p class="mt-2 text-sm font-medium leading-6 text-slate-300">Ни одной лишней позиции без вашего «да». Держим в курсе по SMS или в мессенджере, если что-то меняется.</p>
+            <p class="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold text-orange-300">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-clock"></use></svg>
+             от 1 часа
+            </p>
+          </article>
+
+          <article class="reveal relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.055] p-6 transition duration-300 hover:border-orange-400/40 hover:bg-white/[0.08]" style="--delay: 0.18s">
+            <span class="absolute -right-4 -top-7 text-[6.5rem] font-extrabold leading-none tracking-[-0.08em] text-white/[0.035]" aria-hidden="true">04</span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-sm font-extrabold text-white ring-1 ring-white/15">04</span>
+            <h3 class="mt-6 text-lg font-extrabold tracking-tight">Проверка и гарантия</h3>
+            <p class="mt-2 text-sm font-medium leading-6 text-slate-300">Тест-драйв, контрольный осмотр и гарантийный талон на год. Возвращайтесь только на плановое ТО.</p>
+            <p class="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold text-orange-300">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-shield"></use></svg>
+             1 год гарантии
+            </p>
+          </article>
+        </div>
+
+        <div class="reveal mt-8 flex flex-col items-start justify-between gap-5 rounded-3xl border border-white/10 bg-white/[0.055] p-5 sm:flex-row sm:items-center sm:p-6">
+          <div class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ember/15 text-orange-300">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-phone"></use></svg>
+            </span>
+            <div>
+              <p class="text-sm font-extrabold">Не хотите заполнять форму?</p>
+              <p class="mt-1 text-xs font-medium leading-5 text-slate-300">Позвоните — мастер ответит без скриптов и автоответчиков.</p>
+            </div>
+          </div>
+          <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <a href="tel:+79000000000" class="btn btn-outline-light w-full sm:w-auto">+7 (900) 000-00-00</a>
+            <button type="button" class="btn btn-primary w-full sm:w-auto" data-open-callback>Заказать звонок</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="bg-white py-20 lg:py-28">
+      <div class="site-container">
+        <div class="reveal max-w-2xl">
+          <span class="kicker">Примеры работ</span>
+          <h2 class="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-ink sm:text-4xl lg:text-[2.85rem]">
+            Задача. Решение. <span class="text-ember">Результат.</span>
+          </h2>
+          <p class="mt-4 text-[15px] font-medium leading-7 text-slate-600">Три реальных сценария, с которыми к нам приезжают чаще всего. Сроки и суммы — из рабочих заказ-нарядов.</p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:mt-12 lg:grid-cols-3">
+          <article class="reveal flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+            <div class="case-visual relative h-44 overflow-hidden">
+              <div class="dot-grid-light absolute inset-0 opacity-25" aria-hidden="true"></div>
+              <span class="absolute -right-3 -top-8 text-[7.5rem] font-extrabold leading-none tracking-[-0.08em] text-white/[0.045]" aria-hidden="true">01</span>
+              <svg class="absolute -bottom-4 right-2 h-28 w-28 text-white/[0.07]" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-car"></use></svg>
+              <div class="absolute left-5 top-5 flex items-center gap-2">
+                <span class="rounded-full bg-ember px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-white">Двигатель</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Кейс 01</span>
+              </div>
+              <div class="absolute bottom-5 left-5">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">LADA</p>
+                <p class="mt-0.5 text-2xl font-extrabold tracking-tight text-white">2114</p>
+              </div>
+              <div class="absolute bottom-5 right-5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-extrabold text-white backdrop-blur">2 часа</div>
+            </div>
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
+              <h3 class="text-lg font-extrabold leading-6 tracking-tight text-ink">Троит и глохнет на светофоре</h3>
+              <div class="mt-5 space-y-4">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Задача</p>
+                  <p class="mt-1.5 text-[13px] font-medium leading-6 text-slate-600">После заправки появились пропуски зажигания и «чек». Владелец уже готовился к капремонту двигателя.</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Что сделали</p>
+                  <p class="mt-1.5 text-[13px] font-medium leading-6 text-slate-600">Считали ошибки, проверили катушку и свечи. Заменили катушку второго цилиндра и комплект свечей, промыли дроссель.</p>
+                </div>
+              </div>
+              <div class="mt-5 rounded-xl bg-orange-50 px-3.5 py-3 text-[12px] font-semibold leading-5 text-orange-900">
+                <span class="font-extrabold">Итог:</span> двигатель работает ровно, ошибка ушла. Через неделю — повторная диагностика без замечаний.
+              </div>
+              <div class="mt-auto grid grid-cols-2 gap-3 border-t border-slate-100 pt-5">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Срок</p>
+                  <p class="mt-1 text-sm font-extrabold text-ink">2 часа</p>
+                </div>
+                <div class="border-l border-slate-100 pl-3">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Стоимость</p>
+                  <p class="mt-1 text-sm font-extrabold text-ink">4 750 ₽</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:shadow-soft" style="--delay: 0.07s">
+            <div class="case-visual relative h-44 overflow-hidden">
+              <div class="dot-grid-light absolute inset-0 opacity-25" aria-hidden="true"></div>
+              <span class="absolute -right-3 -top-8 text-[7.5rem] font-extrabold leading-none tracking-[-0.08em] text-white/[0.045]" aria-hidden="true">02</span>
+              <svg class="absolute -bottom-4 right-2 h-28 w-28 text-white/[0.07]" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-car"></use></svg>
+              <div class="absolute left-5 top-5 flex items-center gap-2">
+                <span class="rounded-full bg-sky-500 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-white">Ходовая</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Кейс 02</span>
+              </div>
+              <div class="absolute bottom-5 left-5">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">KIA</p>
+                <p class="mt-0.5 text-2xl font-extrabold tracking-tight text-white">Rio</p>
+              </div>
+              <div class="absolute bottom-5 right-5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-extrabold text-white backdrop-blur">3 часа</div>
+            </div>
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
+              <h3 class="text-lg font-extrabold leading-6 tracking-tight text-ink">Стук справа на каждой кочке</h3>
+              <div class="mt-5 space-y-4">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Задача</p>
+                  <p class="mt-1.5 text-[13px] font-medium leading-6 text-slate-600">На скорости 60 км/ч появился ритмичный стук. В другом сервисе предлагали менять всю переднюю подвеску.</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Что сделали</p>
+                  <p class="mt-1.5 text-[13px] font-medium leading-6 text-slate-600">На подъёмнике нашли люфт стойки стабилизатора и ступичного подшипника. Заменили только эти узлы и сделали развал-схождение.</p>
+                </div>
+              </div>
+              <div class="mt-5 rounded-xl bg-orange-50 px-3.5 py-3 text-[12px] font-semibold leading-5 text-orange-900">
+                <span class="font-extrabold">Итог:</span> стук ушёл, машина едет ровно. Владелец сэкономил около 18 000 ₽ на ненужных работах.
+              </div>
+              <div class="mt-auto grid grid-cols-2 gap-3 border-t border-slate-100 pt-5">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Срок</p>
+                  <p class="mt-1 text-sm font-extrabold text-ink">3 часа</p>
+                </div>
+                <div class="border-l border-slate-100 pl-3">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Стоимость</p>
+                  <p class="mt-1 text-sm font-extrabold text-ink">7 200 ₽</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_3px_12px_rgba(17,24,39,0.035)] transition duration-300 hover:-translate-y-1 hover:shadow-soft" style="--delay: 0.14s">
+            <div class="case-visual relative h-44 overflow-hidden">
+              <div class="dot-grid-light absolute inset-0 opacity-25" aria-hidden="true"></div>
+              <span class="absolute -right-3 -top-8 text-[7.5rem] font-extrabold leading-none tracking-[-0.08em] text-white/[0.045]" aria-hidden="true">03</span>
+              <svg class="absolute -bottom-4 right-2 h-28 w-28 text-white/[0.07]" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-car"></use></svg>
+              <div class="absolute left-5 top-5 flex items-center gap-2">
+                <span class="rounded-full bg-emerald-500 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-white">ТО</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Кейс 03</span>
+              </div>
+              <div class="absolute bottom-5 left-5">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">HYUNDAI</p>
+                <p class="mt-0.5 text-2xl font-extrabold tracking-tight text-white">Creta</p>
+              </div>
+              <div class="absolute bottom-5 right-5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-extrabold text-white backdrop-blur">2,5 часа</div>
+            </div>
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
+              <h3 class="text-lg font-extrabold leading-6 tracking-tight text-ink">Плановое ТО перед дальней поездкой</h3>
+              <div class="mt-5 space-y-4">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Задача</p>
+                  <p class="mt-1.5 text-[13px] font-medium leading-6 text-slate-600">Нужно было пройти ТО-60 000 и проверить машину перед поездкой в Сочи. Времени на несколько сервисов не было.</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Что сделали</p>
+                  <p class="mt-1.5 text-[13px] font-medium leading-6 text-slate-600">Заменили масло, фильтры и тормозную жидкость, проверили 25 узлов, подкачали шины, считали ошибки — всё чисто.</p>
+                </div>
+              </div>
+              <div class="mt-5 rounded-xl bg-orange-50 px-3.5 py-3 text-[12px] font-semibold leading-5 text-orange-900">
+                <span class="font-extrabold">Итог:</span> выдали чек-лист и рекомендации на будущее. Через 8 000 км — только на замену масла.
+              </div>
+              <div class="mt-auto grid grid-cols-2 gap-3 border-t border-slate-100 pt-5">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Срок</p>
+                  <p class="mt-1 text-sm font-extrabold text-ink">2,5 часа</p>
+                </div>
+                <div class="border-l border-slate-100 pl-3">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Стоимость</p>
+                  <p class="mt-1 text-sm font-extrabold text-ink">11 300 ₽</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="bg-mist py-20 lg:py-28">
+      <div class="site-container">
+        <div class="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <span class="kicker">Отзывы клиентов</span>
+            <h2 class="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-ink sm:text-4xl lg:text-[2.85rem]">
+              Нас рекомендуют <span class="text-ember">своим</span>
+            </h2>
+            <p class="mt-4 text-[15px] font-medium leading-7 text-slate-600">Больше половины клиентов приходят по рекомендации друзей и коллег. Для автосервиса это лучшая реклама.</p>
+          </div>
+          <div class="inline-flex w-fit items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <p class="text-3xl font-extrabold tracking-[-0.05em] text-ink">4,9</p>
+            <div>
+              <div class="flex items-center gap-0.5 text-ember" aria-label="Оценка 5 из 5">
+                <svg class="h-3.5 w-3.5" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="h-3.5 w-3.5" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="h-3.5 w-3.5" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="h-3.5 w-3.5" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="h-3.5 w-3.5" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </div>
+              <p class="mt-1 text-[11px] font-semibold text-slate-500">127 отзывов на Яндекс Картах и 2ГИС</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:mt-12 lg:grid-cols-3">
+          <article class="reveal flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_3px_12px_rgba(17,24,39,0.035)]">
+            <div class="flex items-center gap-0.5 text-ember" aria-label="Оценка 5 из 5">
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </div>
+            <blockquote class="mt-4 flex-1 text-sm font-medium leading-7 text-slate-700">
+              «Приехал с непонятным стуком. В двух сервисах говорили менять всю подвеску. Здесь за 20 минут нашли стойку стабилизатора, показали на подъёмнике и поменяли только её. По цене — ровно как в смете».
+            </blockquote>
+            <div class="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-extrabold text-white">МГ</span>
+              <div class="min-w-0">
+                <p class="truncate text-sm font-extrabold text-ink">Марат Г.</p>
+                <p class="truncate text-[11px] font-semibold text-slate-500">LADA Vesta · 2 недели назад</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_3px_12px_rgba(17,24,39,0.035)]" style="--delay: 0.07s">
+            <div class="flex items-center gap-0.5 text-ember" aria-label="Оценка 5 из 5">
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </div>
+            <blockquote class="mt-4 flex-1 text-sm font-medium leading-7 text-slate-700">
+              «Делала ТО на Rio. Всё показали и объяснили без снисходительного тона, машину отдали через два часа. Отдельное спасибо, что не пытались продать лишние фильтры и свечи. Приятно, когда к клиенту относятся по-человечески».
+            </blockquote>
+            <div class="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ember text-xs font-extrabold text-white">ЕК</span>
+              <div class="min-w-0">
+                <p class="truncate text-sm font-extrabold text-ink">Елена К.</p>
+                <p class="truncate text-[11px] font-semibold text-slate-500">Kia Rio · 3 недели назад</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_3px_12px_rgba(17,24,39,0.035)]" style="--delay: 0.14s">
+            <div class="flex items-center gap-0.5 text-ember" aria-label="Оценка 5 из 5">
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </div>
+            <blockquote class="mt-4 flex-1 text-sm font-medium leading-7 text-slate-700">
+              «На трассе загорелся чек, доехал до АвтоМастера. Диагностика, катушка, свечи — за пару часов снова на ходу. Гарантийный талон дали, через месяц заехал проверить — всё в порядке. Теперь только сюда».
+            </blockquote>
+            <div class="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-700 text-xs font-extrabold text-white">РА</span>
+              <div class="min-w-0">
+                <p class="truncate text-sm font-extrabold text-ink">Ринат А.</p>
+                <p class="truncate text-[11px] font-semibold text-slate-500">Toyota Camry · месяц назад</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="bg-white py-20 lg:py-28">
+      <div class="site-container">
+        <div class="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+          <div class="reveal lg:sticky lg:top-28 lg:self-start">
+            <span class="kicker">Частые вопросы</span>
+            <h2 class="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-ink sm:text-4xl lg:text-[2.85rem]">
+              Спрашивают <span class="text-ember">перед визитом</span>
+            </h2>
+            <p class="mt-4 max-w-md text-[15px] font-medium leading-7 text-slate-600">Собрали то, что чаще всего спрашивают по телефону. Если вашего вопроса нет — просто позвоните, объясним.</p>
+            <div class="mt-8 rounded-3xl border border-slate-200 bg-mist p-5">
+              <div class="flex items-start gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-ember-dark shadow-sm">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-phone"></use></svg>
+                </span>
+                <div>
+                  <p class="text-sm font-extrabold text-ink">Не нашли свой вопрос?</p>
+                  <p class="mt-1 text-xs font-medium leading-5 text-slate-600">Позвоните — мастер ответит без скриптов и автоответчиков.</p>
+                  <a href="tel:+79000000000" class="mt-3 inline-flex items-center gap-2 text-sm font-extrabold text-ink transition-colors hover:text-ember-dark">
+                    +7 (900) 000-00-00
+                    <svg class="h-3.5 w-3.5 text-ember" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal space-y-3" style="--delay: 0.08s">
+            <div class="faq-item rounded-2xl border border-slate-200 bg-white">
+              <h3>
+                <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-5 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 sm:px-6" aria-expanded="false" aria-controls="faq-panel-1" id="faq-button-1">
+                  <span class="pr-2 text-[15px] font-extrabold leading-6 text-ink sm:text-base">Сколько стоит диагностика и нужно ли платить, если ремонт не нужен?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-plus"></use></svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-button-1" aria-hidden="true">
+                <div>
+                  <p class="px-5 pb-5 pr-12 text-sm font-medium leading-7 text-slate-600 sm:px-6 sm:pb-6 sm:pr-16">Компьютерная диагностика — 800 ₽. Если после диагностики вы ремонтируетесь у нас, её стоимость не берём. Если решите не ремонтировать — заплатите только 800 ₽ и получите список неисправностей с приоритетами: что критично, а что можно отложить.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-slate-200 bg-white">
+              <h3>
+                <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-5 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 sm:px-6" aria-expanded="false" aria-controls="faq-panel-2" id="faq-button-2">
+                  <span class="pr-2 text-[15px] font-extrabold leading-6 text-ink sm:text-base">Правда ли, что гарантия — целый год?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-plus"></use></svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-button-2" aria-hidden="true">
+                <div>
+                  <p class="px-5 pb-5 pr-12 text-sm font-medium leading-7 text-slate-600 sm:px-6 sm:pb-6 sm:pr-16">Да. Гарантия распространяется на выполненные работы и детали, которые мы установили. Если в течение года появится связанная неисправность, устраним бесплатно. Если деталь окажется бракованной — заменим по своей гарантии, без переписки с производителем.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-slate-200 bg-white">
+              <h3>
+                <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-5 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 sm:px-6" aria-expanded="false" aria-controls="faq-panel-3" id="faq-button-3">
+                  <span class="pr-2 text-[15px] font-extrabold leading-6 text-ink sm:text-base">Можно ли приехать со своими запчастями?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-plus"></use></svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-button-3" aria-hidden="true">
+                <div>
+                  <p class="px-5 pb-5 pr-12 text-sm font-medium leading-7 text-slate-600 sm:px-6 sm:pb-6 sm:pr-16">Можно. В этом случае гарантия действует на работы, а на деталь — гарантия продавца. Мы честно предупредим, если не рекомендуем ставить конкретную запчасть, но решение останется за вами. Если сомневаетесь — поможем подобрать проверенный аналог.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-slate-200 bg-white">
+              <h3>
+                <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-5 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 sm:px-6" aria-expanded="false" aria-controls="faq-panel-4" id="faq-button-4">
+                  <span class="pr-2 text-[15px] font-extrabold leading-6 text-ink sm:text-base">Успеете отдать машину сегодня?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-plus"></use></svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-button-4" aria-hidden="true">
+                <div>
+                  <p class="px-5 pb-5 pr-12 text-sm font-medium leading-7 text-slate-600 sm:px-6 sm:pb-6 sm:pr-16">Большинство работ — ТО, тормоза, подвеска, диагностика — делаем в день обращения. Если нужен сложный ремонт двигателя или поиск плавающей неисправности, согласуем срок заранее и будем держать вас в курсе. Не обещаем «за час», если понимаем, что работа займёт дольше.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-slate-200 bg-white">
+              <h3>
+                <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-5 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 sm:px-6" aria-expanded="false" aria-controls="faq-panel-5" id="faq-button-5">
+                  <span class="pr-2 text-[15px] font-extrabold leading-6 text-ink sm:text-base">Что делать, если машина не заводится?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-plus"></use></svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-button-5" aria-hidden="true">
+                <div>
+                  <p class="px-5 pb-5 pr-12 text-sm font-medium leading-7 text-slate-600 sm:px-6 sm:pb-6 sm:pr-16">Позвоните нам. Подскажем, как безопасно добраться, или поможем организовать эвакуатор по Казани. Встретим машину на подъёмнике и сразу скажем, что с ней и сколько будет стоить ремонт.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="relative overflow-hidden bg-ink py-20 text-white lg:py-28">
+      <div class="dot-grid-light pointer-events-none absolute inset-0 opacity-25" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-ember/10 blur-3xl" aria-hidden="true"></div>
+      <div class="site-container relative">
+        <div class="grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-16">
+          <div class="reveal">
+            <span class="kicker kicker-light">Контакты</span>
+            <h2 class="mt-4 max-w-xl text-[2rem] font-extrabold leading-[1.1] tracking-[-0.04em] sm:text-4xl lg:text-[2.85rem]">
+              Приезжайте — или <span class="text-ember">мы перезвоним</span>
+            </h2>
+            <p class="mt-4 max-w-xl text-[15px] font-medium leading-7 text-slate-300">
+              Мы в пяти минутах от метро «Козья Слобода». Есть парковка, зона ожидания и кофе. Принимаем ВАЗ и иномарки — лучше позвонить заранее, подскажем, есть ли свободное окно.
+            </p>
+
+            <div class="mt-8 space-y-3">
+              <a href="https://yandex.ru/maps/?text=%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%2C%20%D1%83%D0%BB.%20%D0%90%D0%B4%D0%BE%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2042%2C%20%D0%BA%D0%BE%D1%80%D0%BF.%202" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-white/20 hover:bg-white/[0.07]">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-orange-300">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-map-pin"></use></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-extrabold">Казань, ул. Адоратского, 42, корп. 2</p>
+                  <p class="mt-1 text-xs font-medium leading-5 text-slate-400">Въезд со двора, ориентир — вывеска «АвтоМастер»</p>
+                </div>
+                <svg class="mt-2 h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+              </a>
+
+              <a href="tel:+79000000000" class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-white/20 hover:bg-white/[0.07]">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-orange-300">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-phone"></use></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-extrabold">+7 (900) 000-00-00</p>
+                  <p class="mt-1 text-xs font-medium leading-5 text-slate-400">Мастер на связи, без автоответчика</p>
+                </div>
+                <svg class="mt-2 h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+              </a>
+
+              <div class="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-orange-300">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-clock"></use></svg>
+                </span>
+                <div>
+                  <p class="text-sm font-extrabold">Пн–Сб: 08:00–20:00 · Вс: 09:00–18:00</p>
+                  <p class="mt-1 text-xs font-medium leading-5 text-slate-400">Без обеда. Приём автомобилей — до 19:00</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <a href="https://t.me/avtomaster_kazan" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-sky-400/30 hover:bg-white/[0.07]">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+                  <svg class="h-5 w-5" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-telegram"></use></svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-extrabold">Telegram</p>
+                  <p class="mt-0.5 text-[11px] font-medium text-slate-400">Ответим за пару минут</p>
+                </div>
+                <svg class="ml-auto h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+              </a>
+              <a href="https://wa.me/79000000000" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-emerald-400/30 hover:bg-white/[0.07]">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                  <svg class="h-5 w-5" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-extrabold">WhatsApp</p>
+                  <p class="mt-0.5 text-[11px] font-medium text-slate-400">Можно прислать фото</p>
+                </div>
+                <svg class="ml-auto h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+              </a>
+            </div>
+
+            <div class="relative mt-4 h-36 overflow-hidden rounded-2xl border border-white/10 bg-[#172133]">
+              <div class="map-lines absolute inset-0" aria-hidden="true"></div>
+              <div class="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-ember text-white shadow-glow ring-4 ring-ember/20">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-map-pin"></use></svg>
+                </span>
+                <span class="mt-2 rounded-full bg-ink/80 px-2.5 py-1 text-[9px] font-extrabold backdrop-blur">АвтоМастер</span>
+              </div>
+              <p class="absolute bottom-3 left-4 text-[9px] font-bold uppercase tracking-[0.15em] text-slate-500">Казань · Адоратского, 42</p>
+            </div>
+          </div>
+
+          <div id="lead-form-wrap" class="reveal scroll-mt-28 rounded-[1.75rem] bg-white p-5 text-ink shadow-2xl shadow-black/20 sm:rounded-[2rem] sm:p-8" style="--delay: 0.1s">
+            <div class="flex items-start gap-3">
+              <span class="icon-box">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-send"></use></svg>
+              </span>
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-ember-dark">Заявка</p>
+                <h3 class="mt-1 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">Записаться на ремонт</h3>
+              </div>
+            </div>
+            <p class="mt-4 text-sm font-medium leading-6 text-slate-600">Оставьте номер — перезвоним за 5 минут, уточним симптомы и подберём удобное время. Диагностика бесплатно, если ремонтируетесь у нас.</p>
+
+            <form id="lead-form" class="mt-6 space-y-4" data-lead-form data-source="Финальная форма на сайте" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="lead-name" class="mb-2 block text-xs font-extrabold text-ink">Как вас зовут</label>
+                  <input id="lead-name" name="name" type="text" class="field" placeholder="Например, Марат" autocomplete="name" minlength="2" required>
+                  <p class="field-error" data-error-for="name" hidden></p>
+                </div>
+                <div>
+                  <label for="lead-phone" class="mb-2 block text-xs font-extrabold text-ink">Телефон</label>
+                  <input id="lead-phone" name="phone" type="tel" class="field" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" maxlength="18" data-phone-mask required>
+                  <p class="field-error" data-error-for="phone" hidden></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="lead-service" class="mb-2 block text-xs font-extrabold text-ink">Что нужно сделать</label>
+                <div class="relative">
+                  <select id="lead-service" name="service" class="field appearance-none pr-10" required>
+                    <option value="Не знаю — нужна диагностика" selected>Не знаю — нужна диагностика</option>
+                    <option value="Компьютерная диагностика">Компьютерная диагностика</option>
+                    <option value="ТО по регламенту">ТО по регламенту</option>
+                    <option value="Ремонт двигателя">Ремонт двигателя</option>
+                    <option value="Тормозная система">Тормозная система</option>
+                    <option value="Подвеска и рулевое">Подвеска и рулевое</option>
+                    <option value="Шиномонтаж и хранение">Шиномонтаж и хранение</option>
+                    <option value="Другое">Другое</option>
+                  </select>
+                  <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+                </div>
+                <p id="selected-service-hint" class="mt-2 hidden text-[11px] font-bold text-ember-dark" aria-live="polite"></p>
+              </div>
+
+              <div>
+                <label for="lead-comment" class="mb-2 block text-xs font-extrabold text-ink">Коротко о проблеме <span class="font-semibold text-slate-400">(необязательно)</span></label>
+                <textarea id="lead-comment" name="comment" class="field" rows="3" placeholder="Например: стук справа на кочках, загорелся «чек»"></textarea>
+              </div>
+
+              <div>
+                <label class="flex cursor-pointer items-start gap-3 text-[11px] font-medium leading-5 text-slate-500">
+                  <input type="checkbox" name="consent" class="checkbox mt-0.5" required>
+                  <span>Согласен с <button type="button" class="font-bold text-ink underline decoration-slate-300 underline-offset-2 transition-colors hover:text-ember-dark" data-open-privacy>политикой обработки персональных данных</button></span>
+                </label>
+                <p class="field-error" data-error-for="consent" hidden></p>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-full py-4">
+                <span data-submit-label>Получить расчёт</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+              <p class="text-center text-[10px] font-medium leading-4 text-slate-400">Никакого спама — только ответ по вашей заявке.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/5 bg-[#0B1220] pb-10 pt-12 text-slate-400 sm:pt-14">
+    <div class="site-container">
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr]">
+        <div>
+          <a href="#home" class="inline-flex items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-ember ring-1 ring-white/10">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-wrench"></use></svg>
+            </span>
+            <span>
+              <span class="block text-base font-extrabold tracking-tight text-white">АвтоМастер</span>
+              <span class="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.19em] text-slate-500">автосервис · Казань</span>
+            </span>
+          </a>
+          <p class="mt-4 max-w-xs text-xs font-medium leading-6">Честный ремонт и ТО ВАЗ и иномарок. Работаем с 2014 года, даём гарантию 1 год на работы и запчасти.</p>
+          <div class="mt-5 flex items-center gap-2">
+            <a href="https://t.me/avtomaster_kazan" target="_blank" rel="noopener noreferrer" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-slate-300 ring-1 ring-white/10 transition-colors hover:bg-sky-500/15 hover:text-sky-400" aria-label="Написать в Telegram">
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-telegram"></use></svg>
+            </a>
+            <a href="https://wa.me/79000000000" target="_blank" rel="noopener noreferrer" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-slate-300 ring-1 ring-white/10 transition-colors hover:bg-emerald-500/15 hover:text-emerald-400" aria-label="Написать в WhatsApp">
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+            </a>
+            <a href="tel:+79000000000" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-slate-300 ring-1 ring-white/10 transition-colors hover:bg-orange-500/15 hover:text-orange-300" aria-label="Позвонить">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-phone"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-500">Разделы</p>
+          <nav class="mt-4 grid grid-cols-2 gap-x-5 gap-y-2.5 sm:grid-cols-1" aria-label="Навигация в подвале">
+            <a href="#services" class="text-xs font-semibold transition-colors hover:text-white">Услуги и цены</a>
+            <a href="#process" class="text-xs font-semibold transition-colors hover:text-white">Как мы работаем</a>
+            <a href="#cases" class="text-xs font-semibold transition-colors hover:text-white">Примеры работ</a>
+            <a href="#reviews" class="text-xs font-semibold transition-colors hover:text-white">Отзывы</a>
+            <a href="#faq" class="text-xs font-semibold transition-colors hover:text-white">Частые вопросы</a>
+            <a href="#contacts" class="text-xs font-semibold transition-colors hover:text-white">Контакты</a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-500">Контакты</p>
+          <div class="mt-4 space-y-3">
+            <a href="tel:+79000000000" class="block text-sm font-extrabold text-white transition-colors hover:text-orange-300">+7 (900) 000-00-00</a>
+            <p class="text-xs font-medium leading-6">Казань, ул. Адоратского, 42, корп. 2<br>Пн–Сб 08:00–20:00 · Вс 09:00–18:00</p>
+            <button type="button" class="btn btn-primary btn-sm mt-1" data-open-callback>Заказать звонок</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11px] font-medium sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year">2026</span> АвтоМастер. Все права защищены.</p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <button type="button" class="text-left transition-colors hover:text-white" data-open-privacy>Политика конфиденциальности</button>
+          <p class="text-slate-500">Информация на сайте не является публичной офертой.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 backdrop-blur-xl lg:hidden" style="padding-bottom: env(safe-area-inset-bottom)" aria-label="Быстрая связь">
+    <div class="grid grid-cols-3">
+      <a href="tel:+79000000000" class="flex flex-col items-center justify-center gap-1 py-2.5 text-ink transition-colors hover:bg-orange-50">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-orange-50 text-ember-dark">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-phone"></use></svg>
+        </span>
+        <span class="text-[10px] font-extrabold">Позвонить</span>
+      </a>
+      <a href="https://t.me/avtomaster_kazan" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 border-x border-slate-100 py-2.5 text-ink transition-colors hover:bg-sky-50">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-50 text-sky-600">
+          <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-telegram"></use></svg>
+        </span>
+        <span class="text-[10px] font-extrabold">Telegram</span>
+      </a>
+      <a href="https://wa.me/79000000000" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 py-2.5 text-ink transition-colors hover:bg-emerald-50">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+          <svg class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+        </span>
+        <span class="text-[10px] font-extrabold">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="callback-modal" class="fixed inset-0 z-[100] hidden" role="dialog" aria-modal="true" aria-labelledby="callback-title" aria-hidden="true" data-modal>
+    <div class="absolute inset-0 bg-ink/75 backdrop-blur-sm" data-close-modal></div>
+    <div class="relative z-10 mx-auto flex min-h-full max-w-lg items-center px-4 py-8">
+      <div class="modal-card max-h-[calc(100vh-4rem)] w-full overflow-y-auto rounded-[1.75rem] bg-white p-5 shadow-2xl sm:rounded-[2rem] sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <span class="icon-box">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-phone"></use></svg>
+          </span>
+          <button type="button" class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200 hover:text-ink focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200" data-close-modal aria-label="Закрыть окно">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-x"></use></svg>
+          </button>
+        </div>
+        <h2 id="callback-title" class="mt-4 text-2xl font-extrabold tracking-[-0.03em] text-ink">Перезвоним за 5 минут</h2>
+        <p class="mt-2 text-sm font-medium leading-6 text-slate-600">Оставьте номер и удобное время. Мастер задаст пару вопросов и подскажет, что делать дальше.</p>
+
+        <form class="mt-6 space-y-4" data-lead-form data-source="Модальное окно «Заказать звонок»" novalidate>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="callback-name" class="mb-2 block text-xs font-extrabold text-ink">Ваше имя</label>
+              <input id="callback-name" name="name" type="text" class="field" placeholder="Например, Марат" autocomplete="name" minlength="2" required data-autofocus>
+              <p class="field-error" data-error-for="name" hidden></p>
+            </div>
+            <div>
+              <label for="callback-phone" class="mb-2 block text-xs font-extrabold text-ink">Телефон</label>
+              <input id="callback-phone" name="phone" type="tel" class="field" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" maxlength="18" data-phone-mask required>
+              <p class="field-error" data-error-for="phone" hidden></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="callback-time" class="mb-2 block text-xs font-extrabold text-ink">Когда удобно принять звонок</label>
+            <div class="relative">
+              <select id="callback-time" name="call_time" class="field appearance-none pr-10">
+                <option value="Как можно быстрее" selected>Как можно быстрее</option>
+                <option value="В течение часа">В течение часа</option>
+                <option value="Сегодня после 18:00">Сегодня после 18:00</option>
+                <option value="Завтра">Завтра</option>
+              </select>
+              <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-mist px-3.5 py-3 text-[11px] font-semibold leading-5 text-slate-500">
+            Услуга: <span class="font-extrabold text-ink">не выбрана</span> — уточним по телефону.
+          </div>
+
+          <div>
+            <label class="flex cursor-pointer items-start gap-3 text-[11px] font-medium leading-5 text-slate-500">
+              <input type="checkbox" name="consent" class="checkbox mt-0.5" required>
+              <span>Согласен с <button type="button" class="font-bold text-ink underline decoration-slate-300 underline-offset-2 transition-colors hover:text-ember-dark" data-open-privacy>политикой обработки персональных данных</button></span>
+            </label>
+            <p class="field-error" data-error-for="consent" hidden></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full py-4">
+            <span data-submit-label>Жду звонка</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+          </button>
+          <p class="text-center text-[10px] font-medium leading-4 text-slate-400">Никакого спама — только звонок по вашей заявке.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="privacy-modal" class="fixed inset-0 z-[110] hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-title" aria-hidden="true" data-modal>
+    <div class="absolute inset-0 bg-ink/80 backdrop-blur-sm" data-close-modal></div>
+    <div class="relative z-10 mx-auto flex min-h-full max-w-2xl items-center px-4 py-8">
+      <div class="modal-card max-h-[calc(100vh-4rem)] w-full overflow-y-auto rounded-[1.75rem] bg-white p-5 shadow-2xl sm:rounded-[2rem] sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-ember-dark">Документы</p>
+            <h2 id="privacy-title" class="mt-1 text-xl font-extrabold tracking-[-0.03em] text-ink sm:text-2xl">Политика обработки персональных данных</h2>
+          </div>
+          <button type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200 hover:text-ink focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200" data-close-modal aria-label="Закрыть окно">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-x"></use></svg>
+          </button>
+        </div>
+
+        <div class="mt-5 space-y-4 text-sm font-medium leading-7 text-slate-600">
+          <p>Настоящая политика описывает, какие данные собирает автосервис «АвтоМастер» на этом сайте и как их использует. Оставляя заявку, вы соглашаетесь с перечисленными правилами.</p>
+          <div>
+            <h3 class="text-sm font-extrabold text-ink">1. Какие данные мы получаем</h3>
+            <p class="mt-1">Имя, номер телефона, выбранную услугу и комментарий, который вы добавляете в форму. Эти данные вы указываете добровольно, чтобы мы могли связаться с вами.</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-ink">2. Зачем они нужны</h3>
+            <p class="mt-1">Только для обработки заявки: чтобы перезвонить, уточнить характер работ, согласовать время визита и подготовить предварительную смету.</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-ink">3. Кому передаются данные</h3>
+            <p class="mt-1">Мы не продаём и не передаём данные третьим лицам. Для технической доставки заявки используется Telegram Bot API — сообщение приходит в защищённый рабочий чат сервиса.</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-ink">4. Хранение и удаление</h3>
+            <p class="mt-1">Данные хранятся не дольше, чем нужно для обработки заявки и гарантийных обязательств. Вы можете попросить удалить их, позвонив по телефону +7 (900) 000-00-00.</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-ink">5. Контакты</h3>
+            <p class="mt-1">Автосервис «АвтоМастер», Казань, ул. Адоратского, 42, корп. 2. Телефон: +7 (900) 000-00-00.</p>
+          </div>
+          <p class="text-xs text-slate-400">Редакция от 1 ноября 2026 года.</p>
+        </div>
+
+        <button type="button" class="btn btn-dark mt-6 w-full" data-close-modal>Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast fixed inset-x-4 bottom-24 z-[120] mx-auto max-w-md lg:inset-x-auto lg:bottom-auto lg:right-6 lg:top-6" role="status" aria-live="polite" aria-atomic="true" data-type="success">
+    <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl">
+      <span class="toast-accent absolute inset-y-0 left-0 w-1 bg-emerald-500" aria-hidden="true"></span>
+      <div class="flex items-start gap-3 pl-1">
+        <span class="toast-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+          <svg data-toast-success-icon class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-check"></use></svg>
+          <svg data-toast-error-icon class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-alert"></use></svg>
+        </span>
+        <div class="min-w-0 flex-1">
+          <p id="toast-title" class="text-sm font-extrabold text-ink">Заявка принята!</p>
+          <p id="toast-text" class="mt-1 text-xs font-medium leading-5 text-slate-500">Перезвоним через 5 минут.</p>
+        </div>
+        <button type="button" id="toast-close" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300" aria-label="Закрыть уведомление">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TG_BOT_TOKEN = "YOUR_BOT_TOKEN";
+    const TG_CHAT_ID = "YOUR_CHAT_ID";
+
+    (function () {
+      'use strict';
+
+      const $ = (selector, context = document) => context.querySelector(selector);
+      const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
+
+      const header = $('#site-header');
+      const burger = $('#burger');
+      const mobileMenu = $('#mobile-menu');
+      const progress = $('#scroll-progress');
+      const toast = $('#toast');
+      const toastTitle = $('#toast-title');
+      const toastText = $('#toast-text');
+      const toastSuccessIcon = $('[data-toast-success-icon]');
+      const toastErrorIcon = $('[data-toast-error-icon]');
+      const toastClose = $('#toast-close');
+      let toastTimer = null;
+
+      function formatPhone(raw) {
+        let digits = String(raw || '').replace(/\D/g, '');
+
+        if (!digits) return '';
+
+        if (digits[0] === '8') {
+          digits = '7' + digits.slice(1);
+        } else if (digits[0] !== '7') {
+          digits = '7' + digits;
+        }
+
+        digits = digits.slice(0, 11);
+        const national = digits.slice(1);
+
+        if (!national.length) return '+7 (';
+        if (national.length <= 3) return '+7 (' + national;
+        if (national.length <= 6) return '+7 (' + national.slice(0, 3) + ') ' + national.slice(3);
+        if (national.length <= 8) return '+7 (' + national.slice(0, 3) + ') ' + national.slice(3, 6) + '-' + national.slice(6);
+        return '+7 (' + national.slice(0, 3) + ') ' + national.slice(3, 6) + '-' + national.slice(6, 8) + '-' + national.slice(8, 10);
+      }
+
+      function setupPhoneMask(input) {
+        input.addEventListener('focus', function () {
+          if (!input.value.trim()) input.value = '+7 (';
+        });
+
+        input.addEventListener('input', function () {
+          input.value = formatPhone(input.value);
+          clearFieldError(input);
+        });
+
+        input.addEventListener('blur', function () {
+          if (input.value.replace(/\D/g, '').length <= 1) input.value = '';
+        });
+      }
+
+      $$('[data-phone-mask]').forEach(setupPhoneMask);
+
+      function getErrorNode(field, form) {
+        return $('[data-error-for="' + field.name + '"]', form);
+      }
+
+      function setFieldError(field, form, message) {
+        const errorNode = getErrorNode(field, form);
+        field.classList.add('is-invalid');
+        field.setAttribute('aria-invalid', 'true');
+        if (errorNode) {
+          errorNode.textContent = message;
+          errorNode.hidden = false;
+        }
+      }
+
+      function clearFieldError(field) {
+        const form = field.closest('form');
+        if (!form) return;
+        const errorNode = getErrorNode(field, form);
+        field.classList.remove('is-invalid');
+        field.removeAttribute('aria-invalid');
+        if (errorNode) {
+          errorNode.hidden = true;
+          errorNode.textContent = '';
+        }
+      }
+
+      function validateLeadForm(form) {
+        let isValid = true;
+        let firstInvalid = null;
+        const nameField = $('[name="name"]', form);
+        const phoneField = $('[name="phone"]', form);
+        const consentField = $('[name="consent"]', form);
+
+        if (!nameField.value.trim() || nameField.value.trim().length < 2) {
+          setFieldError(nameField, form, 'Напишите имя — так мастеру будет проще с вами связаться.');
+          isValid = false;
+          firstInvalid = firstInvalid || nameField;
+        } else {
+          clearFieldError(nameField);
+        }
+
+        const phoneDigits = phoneField.value.replace(/\D/g, '');
+        if (phoneDigits.length !== 11 || phoneDigits[0] !== '7') {
+          setFieldError(phoneField, form, 'Введите номер полностью: +7 (900) 000-00-00.');
+          isValid = false;
+          firstInvalid = firstInvalid || phoneField;
+        } else {
+          clearFieldError(phoneField);
+        }
+
+        if (consentField && !consentField.checked) {
+          setFieldError(consentField, form, 'Нужно согласие на обработку данных — без него мы не сможем перезвонить.');
+          isValid = false;
+          firstInvalid = firstInvalid || consentField;
+        } else if (consentField) {
+          clearFieldError(consentField);
+        }
+
+        if (firstInvalid) firstInvalid.focus({ preventScroll: false });
+
+        return isValid;
+      }
+
+      $$('[data-lead-form]').forEach(function (form) {
+        form.addEventListener('submit', handleLeadSubmit);
+        $$('input, select, textarea', form).forEach(function (field) {
+          field.addEventListener('input', function () { clearFieldError(field); });
+          field.addEventListener('change', function () { clearFieldError(field); });
+        });
+        form.addEventListener('reset', function () {
+          $$('.field-error', form).forEach(function (node) {
+            node.hidden = true;
+            node.textContent = '';
+          });
+          $$('.is-invalid', form).forEach(function (node) {
+            node.classList.remove('is-invalid');
+            node.removeAttribute('aria-invalid');
+          });
+          const hint = $('#selected-service-hint');
+          if (hint) {
+            hint.textContent = '';
+            hint.classList.add('hidden');
+          }
+          setTimeout(function () {
+            const phone = $('[data-phone-mask]', form);
+            if (phone) phone.value = '';
+          }, 0);
+        });
+      });
+
+      function collectPayload(form) {
+        const nameField = $('[name="name"]', form);
+        const phoneField = $('[name="phone"]', form);
+        const serviceField = $('[name="service"]', form);
+        const commentField = $('[name="comment"]', form);
+        const timeField = $('[name="call_time"]', form);
+
+        return {
+          name: nameField ? nameField.value.trim() : '',
+          phone: phoneField ? formatPhone(phoneField.value) : '',
+          service: serviceField && serviceField.value ? serviceField.value : 'Не указана',
+          comment: commentField ? commentField.value.trim() : '',
+          callTime: timeField ? timeField.value : '',
+          source: form.dataset.source || 'Сайт'
+        };
+      }
+
+      function buildTelegramMessage(payload) {
+        const lines = [
+          'Новая заявка с сайта «АвтоМастер»',
+          '',
+          'Имя: ' + payload.name,
+          'Телефон: ' + payload.phone,
+          'Услуга: ' + payload.service
+        ];
+
+        if (payload.callTime) lines.push('Удобное время звонка: ' + payload.callTime);
+        if (payload.comment) lines.push('Комментарий: ' + payload.comment);
+        lines.push('Источник: ' + payload.source);
+
+        return lines.join('\n');
+      }
+
+      async function sendLead(payload) {
+        const isDemo = !TG_BOT_TOKEN ||
+          TG_BOT_TOKEN === 'YOUR_BOT_TOKEN' ||
+          !TG_CHAT_ID ||
+          TG_CHAT_ID === 'YOUR_CHAT_ID';
+
+        if (isDemo) {
+          await new Promise(function (resolve) { setTimeout(resolve, 500); });
+          return { demo: true };
+        }
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(function () { controller.abort(); }, 15000);
+
+        try {
+          const response = await fetch('https://api.telegram.org/bot' + TG_BOT_TOKEN + '/sendMessage', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: TG_CHAT_ID,
+              text: buildTelegramMessage(payload),
+              disable_web_page_preview: true
+            }),
+            signal: controller.signal
+          });
+
+          let data = null;
+          try {
+            data = await response.json();
+          } catch (error) {
+            data = null;
+          }
+
+          if (!response.ok || !data || !data.ok) {
+            throw new Error((data && data.description) || 'Не удалось отправить заявку');
+          }
+
+          return { demo: false };
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      }
+
+      async function handleLeadSubmit(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+
+        if (form.dataset.submitting === 'true') return;
+        if (!validateLeadForm(form)) return;
+
+        const submitButton = $('[type="submit"]', form);
+        const label = $('[data-submit-label]', submitButton);
+        const originalLabel = label ? label.textContent : '';
+        const payload = collectPayload(form);
+
+        form.dataset.submitting = 'true';
+        submitButton.disabled = true;
+        submitButton.classList.add('is-loading');
+        if (label) {
+          label.innerHTML = '<span class="inline-flex items-center gap-2"><span class="loading-spinner"></span>Отправляем…</span>';
+        }
+
+        try {
+          await sendLead(payload);
+          const modal = form.closest('[data-modal]');
+          showToast('Заявка принята!', 'Перезвоним через 5 минут.', 'success');
+          form.reset();
+          if (modal) closeModal(modal);
+        } catch (error) {
+          console.error('Ошибка отправки заявки:', error);
+          showToast('Не получилось отправить', 'Позвоните нам: +7 (900) 000-00-00', 'error');
+        } finally {
+          form.dataset.submitting = 'false';
+          submitButton.disabled = false;
+          submitButton.classList.remove('is-loading');
+          if (label) label.textContent = originalLabel;
+        }
+      }
+
+      function showToast(title, text, type) {
+        if (!toast) return;
+        clearTimeout(toastTimer);
+        toastTitle.textContent = title;
+        toastText.textContent = text;
+        toast.dataset.type = type || 'success';
+        toastSuccessIcon.classList.toggle('hidden', type === 'error');
+        toastErrorIcon.classList.toggle('hidden', type !== 'error');
+        toast.classList.add('is-visible');
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, type === 'error' ? 6500 : 5000);
+      }
+
+      toastClose.addEventListener('click', function () {
+        clearTimeout(toastTimer);
+        toast.classList.remove('is-visible');
+      });
+
+      function openModal(modal) {
+        if (!modal) return;
+        modal._lastFocused = document.activeElement;
+        modal.classList.remove('hidden');
+        modal.setAttribute('aria-hidden', 'false');
+        updateBodyLock();
+        const focusTarget = $('[data-autofocus]', modal) || $('button, [href], input, select, textarea', modal);
+        if (focusTarget) {
+          setTimeout(function () { focusTarget.focus({ preventScroll: true }); }, 60);
+        }
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.setAttribute('aria-hidden', 'true');
+        updateBodyLock();
+        if (modal._lastFocused && document.contains(modal._lastFocused)) {
+          modal._lastFocused.focus({ preventScroll: true });
+        }
+      }
+
+      function updateBodyLock() {
+        const hasOpenModal = $$('[data-modal]').some(function (modal) {
+          return !modal.classList.contains('hidden');
+        });
+        document.body.classList.toggle('overflow-hidden', hasOpenModal);
+      }
+
+      $$('[data-open-callback]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          closeMobileMenu();
+          openModal($('#callback-modal'));
+        });
+      });
+
+      $$('[data-open-privacy]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          openModal($('#privacy-modal'));
+        });
+      });
+
+      $$('[data-modal]').forEach(function (modal) {
+        $$('[data-close-modal]', modal).forEach(function (closer) {
+          closer.addEventListener('click', function () { closeModal(modal); });
+        });
+      });
+
+      function getFocusable(modal) {
+        return $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', modal)
+          .filter(function (element) { return element.offsetParent !== null; });
+      }
+
+      function trapFocus(event, modal) {
+        if (event.key !== 'Tab') return;
+        const focusable = getFocusable(modal);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      document.addEventListener('keydown', function (event) {
+        const openModalElement = $$('[data-modal]').find(function (modal) {
+          return !modal.classList.contains('hidden');
+        });
+
+        if (event.key === 'Escape') {
+          if (openModalElement) {
+            closeModal(openModalElement);
+          } else {
+            closeMobileMenu();
+          }
+        }
+
+        if (openModalElement) trapFocus(event, openModalElement);
+      });
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !burger) return;
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        mobileMenu.classList.toggle('is-open', open);
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        mobileMenu.inert = !open;
+        const openIcon = $('[data-menu-open-icon]', burger);
+        const closeIcon = $('[data-menu-close-icon]', burger);
+        if (openIcon) openIcon.classList.toggle('hidden', open);
+        if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+      }
+
+      function closeMobileMenu() {
+        setMobileMenu(false);
+      }
+
+      burger.addEventListener('click', function () {
+        const isOpen = burger.getAttribute('aria-expanded') === 'true';
+        setMobileMenu(!isOpen);
+      });
+
+      $$('.js-mobile-link').forEach(function (link) {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1280) closeMobileMenu();
+      });
+
+      let scrollTicking = false;
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollHeight > 0 ? Math.min(scrollTop / scrollHeight, 1) : 0;
+
+        if (progress) progress.style.transform = 'scaleX(' + ratio + ')';
+        if (header) header.classList.toggle('is-scrolled', scrollTop > 8);
+        scrollTicking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(updateScrollUI);
+          scrollTicking = true;
+        }
+      }, { passive: true });
+
+      updateScrollUI();
+
+      const navLinks = $$('.js-nav-link');
+      const observedSections = $$('main section[id]');
+
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const id = '#' + entry.target.id;
+            navLinks.forEach(function (link) {
+              link.classList.toggle('is-active', link.getAttribute('href') === id);
+            });
+          });
+        }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+
+        observedSections.forEach(function (section) {
+          navObserver.observe(section);
+        });
+
+        const revealElements = $$('.reveal');
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(function (element) {
+          revealObserver.observe(element);
+        });
+      } else {
+        $$('.reveal').forEach(function (element) {
+          element.classList.add('is-visible');
+        });
+      }
+
+      $$('.faq-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const item = trigger.closest('.faq-item');
+          const isOpen = item.classList.contains('is-open');
+
+          $$('.faq-item.is-open').forEach(function (otherItem) {
+            if (otherItem !== item) {
+              otherItem.classList.remove('is-open');
+              const otherTrigger = $('.faq-trigger', otherItem);
+              const otherPanel = $('.faq-panel', otherItem);
+              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+              if (otherPanel) otherPanel.setAttribute('aria-hidden', 'true');
+            }
+          });
+
+          item.classList.toggle('is-open', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+          const panel = $('.faq-panel', item);
+          if (panel) panel.setAttribute('aria-hidden', String(isOpen));
+        });
+      });
+
+      $$('[data-service]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const service = button.dataset.service;
+          const select = $('#lead-form [name="service"]');
+          const hint = $('#selected-service-hint');
+
+          if (select) {
+            select.value = service;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+
+          if (hint) {
+            hint.textContent = 'Вы выбрали: ' + service;
+            hint.classList.remove('hidden');
+          }
+
+          const target = $('#lead-form');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function () {
+              const nameField = $('#lead-form [name="name"]');
+              if (nameField) nameField.focus({ preventScroll: true });
+            }, 650);
+          }
+        });
+      });
+
+      const yearNode = $('#year');
+      if (yearNode) yearNode.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
